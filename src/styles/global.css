@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #e5e7eb;
+  --accent: #0f766e;
+  --accent-soft: #ecfdf5;
+  --accent-gradient: linear-gradient(135deg, #10b981 0%, #7c3aed 100%);
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.bg-accent-gradient {
+  background-image: var(--accent-gradient);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+}
+
+/* Prose styling for Markdown articles and case studies */
+.prose-dispatch {
+  max-width: 65ch;
+  color: var(--ink);
+}
+
+.prose-dispatch > * + * {
+  margin-top: 1.25rem;
+}
+
+.prose-dispatch h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.prose-dispatch h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.prose-dispatch p,
+.prose-dispatch li {
+  color: var(--ink);
+}
+
+.prose-dispatch ul,
+.prose-dispatch ol {
+  padding-left: 1.25rem;
+}
+
+.prose-dispatch ul {
+  list-style-type: disc;
+}
+
+.prose-dispatch ol {
+  list-style-type: decimal;
+}
+
+.prose-dispatch li + li {
+  margin-top: 0.35rem;
+}
+
+.prose-dispatch a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+
+.prose-dispatch a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose-dispatch code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--surface);
+  padding: 0.125rem 0.35rem;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
+.prose-dispatch pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.astro-code {
+  background-color: var(--surface) !important;
+}
+
+.prose-dispatch blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+/* Print styles for /cv */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+}

@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog'))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+      nextPost: idx > 0 ? posts[idx - 1] : null,
+    },
+  }));
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const formattedDate = post.data.pubDate.toLocaleDateString('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.summary}
+  metaLine={`${formattedDate} · ${post.data.topic}`}
+  isDummy={post.data.isDummy}
+  backHref="/blog"
+  backLabel="Kembali ke daftar tulisan"
+  headings={headings}
+>
+  <Content />
+
+  {(prevPost || nextPost) && (
+    <nav aria-label="Navigasi tulisan" class="not-prose mt-12 pt-6 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+      <div>
+        {prevPost && (
+          <a href={`/blog/${prevPost.id}`} class="block hover:text-[var(--accent)]">
+            <span class="block text-xs text-[var(--muted)]">Tulisan sebelumnya</span>
+            <span class="font-medium mt-0.5 block">{prevPost.data.title}</span>
+          </a>
+        )}
+      </div>
+      <div class="sm:text-right">
+        {nextPost && (
+          <a href={`/blog/${nextPost.id}`} class="block hover:text-[var(--accent)]">
+            <span class="block text-xs text-[var(--muted)]">Tulisan berikutnya</span>
+            <span class="font-medium mt-0.5 block">{nextPost.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+</ArticleLayout>

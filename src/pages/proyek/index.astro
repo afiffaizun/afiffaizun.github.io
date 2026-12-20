@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const categories = [
+  { id: 'all', label: 'Semua' },
+  { id: 'keamanan', label: 'Keamanan' },
+  { id: 'devops', label: 'DevOps' },
+  { id: 'iot', label: 'IoT' },
+  { id: 'web', label: 'Web' },
+  { id: 'jaringan', label: 'Jaringan' },
+];
+---
+
+<BaseLayout title="Proyek — Muhammad Afif Faizun" description="Daftar proyek keamanan siber, DevSecOps, IoT, web, dan praktikum jaringan.">
+  <header class="pb-8 border-b border-[var(--line)]">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Proyek</h1>
+    <p class="mt-3 text-[var(--muted)] max-w-[58ch]">
+      Kumpulan proyek keamanan, otomasi infrastruktur, perangkat keras, dan aplikasi web.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-2 text-xs" role="group" aria-label="Filter kategori proyek">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-proj-filter={cat.id}
+          class:list={[
+            'proj-filter-btn px-3 py-1.5 rounded border cursor-pointer',
+            idx === 0
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)] font-medium'
+              : 'border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)]',
+          ]}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+  </header>
+
+  <section id="proj-list" class="border-b border-[var(--line)]">
+    {projects.map((project) => (
+      <ProjectCard project={project} variant="index" />
+    ))}
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('.proj-filter-btn');
+    var items = document.querySelectorAll('#proj-list article');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-proj-filter');
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('border-[var(--accent)]', active);
+          b.classList.toggle('bg-[var(--accent-soft)]', active);
+          b.classList.toggle('text-[var(--ink)]', active);
+          b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-[var(--line)]', !active);
+          b.classList.toggle('text-[var(--muted)]', !active);
+        });
+        items.forEach(function (item) {
+          var cat = item.getAttribute('data-category');
+          item.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      });
+    });
+  })();
+</script>

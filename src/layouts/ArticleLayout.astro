@@ -1,0 +1,72 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  metaLine: string;
+  isDummy?: boolean;
+  backHref: string;
+  backLabel: string;
+  headings?: Heading[];
+}
+
+const { title, description, metaLine, isDummy = false, backHref, backLabel, headings = [] } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <div class="mb-8">
+      <a
+        href={backHref}
+        class="inline-block text-sm text-[var(--muted)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]"
+      >
+        &larr; {backLabel}
+      </a>
+    </div>
+
+    <header class="pb-8 border-b border-[var(--line)]">
+      <p class="font-mono-data text-xs text-[var(--muted)] mb-3">{metaLine}</p>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight max-w-[24ch]">
+        {title}
+      </h1>
+      <p class="mt-4 text-lg text-[var(--muted)] max-w-[58ch]">{description}</p>
+      {isDummy && (
+        <p class="mt-4 text-sm text-[var(--muted)] bg-[var(--surface)] border border-[var(--line)] px-3.5 py-2.5 rounded max-w-[60ch]">
+          Catatan: konten ini masih berupa draf contoh sementara dan akan diganti dengan tulisan asli.
+        </p>
+      )}
+    </header>
+
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-12 items-start">
+      <div class="prose-dispatch min-w-0">
+        <slot />
+      </div>
+
+      {tocHeadings.length > 0 && (
+        <aside class="hidden lg:block sticky top-24 border-l border-[var(--line)] pl-4">
+          <p class="text-xs font-medium text-[var(--muted)] mb-3">Daftar isi</p>
+          <ul class="space-y-2 text-sm">
+            {tocHeadings.map((h) => (
+              <li class={h.depth === 3 ? 'pl-3' : ''}>
+                <a
+                  href={`#${h.slug}`}
+                  class="text-[var(--muted)] hover:text-[var(--accent)] leading-snug block"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>

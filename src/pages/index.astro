@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
+
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featuredProjects = allProjects.filter((p) => p.data.featured);
+
+const allPosts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+---
+
+<BaseLayout title={`${profile.name} — Portofolio, Catatan & CV`}>
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_270px] gap-12 items-start">
+    <!-- Kolom Utama: Langsung ke Tulisan & Proyek -->
+    <div class="min-w-0">
+      <!-- 1. Tulisan Terbaru -->
+      <section id="blog" class="pb-14 border-b border-[var(--line)]">
+        <div class="flex items-baseline justify-between gap-4 mb-4">
+          <h1 class="text-xl font-semibold tracking-tight">Blog</h1>
+          <a
+            href="/blog"
+            class="text-sm text-[var(--muted)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)] shrink-0"
+          >
+            Semua
+          </a>
+        </div>
+        <p class="text-xs text-[var(--muted)] mb-4">
+          Catatan di bawah ini masih berupa draf contoh sementara.
+        </p>
+
+        <div class="border-b border-[var(--line)]">
+          {allPosts.map((post) => (
+            <article class="py-6 border-t border-[var(--line)]">
+              <h2 class="text-xl font-semibold tracking-tight leading-snug">
+                <a href={`/blog/${post.id}`} class="hover:text-[var(--accent)] transition-colors">
+                  {post.data.title}
+                </a>
+              </h2>
+              <p class="mt-1.5 font-mono-data text-xs text-[var(--muted)]">
+                {formatDate(post.data.pubDate)} · {post.data.topic}
+              </p>
+              <p class="mt-2.5 text-sm text-[var(--muted)] max-w-[62ch]">{post.data.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. Proyek Unggulan -->
+      <section id="proyek-unggulan" class="py-14 border-b border-[var(--line)]">
+        <div class="flex items-baseline justify-between gap-4 mb-6">
+          <h2 class="text-xl font-semibold tracking-tight">Proyek unggulan</h2>
+          <a
+            href="/proyek"
+            class="text-sm text-[var(--muted)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]"
+          >
+            Semua proyek
+          </a>
+        </div>
+        <div>
+          {featuredProjects.map((project) => (
+            <ProjectCard project={project} variant="featured" />
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. Pendidikan & Pengalaman -->
+      <section id="pendidikan" class="py-14 border-b border-[var(--line)]">
+        <h2 class="text-xl font-semibold tracking-tight mb-6">Pendidikan & pengalaman</h2>
+        <div class="border-b border-[var(--line)]">
+          {profile.educationAndExperience.map((item) => (
+            <div class="py-5 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6">
+              <div class="font-mono-data text-xs text-[var(--muted)] pt-1">{item.period}</div>
+              <div>
+                <h3 class="font-semibold text-[var(--ink)]">{item.title}</h3>
+                <p class="mt-1.5 text-sm text-[var(--muted)] max-w-[60ch]">{item.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. Alat & Bidang Kerja -->
+      <section class="pt-14">
+        <h2 class="text-xl font-semibold tracking-tight mb-6">Alat & bidang kerja</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          {profile.toolGroups.map((group) => (
+            <div>
+              <h3 class="text-sm font-semibold text-[var(--ink)] pb-2 border-b border-[var(--line)]">
+                {group.group}
+              </h3>
+              <ul class="mt-3 space-y-1.5 text-sm text-[var(--muted)]">
+                {group.items.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Sidebar Kanan: Profil Ringkas, Kategori & Kontak -->
+    <aside class="lg:sticky lg:top-24 space-y-8">
+      <div class="bg-[var(--surface)] border border-[var(--line)] rounded-md p-5">
+        <div class="w-12 h-12 rounded-full bg-accent-gradient flex items-center justify-center font-mono-data text-sm font-medium text-white mb-3">
+          MA
+        </div>
+        <p class="font-semibold text-[var(--ink)]">{profile.name}</p>
+        <p class="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
+          {profile.bio[0]}
+        </p>
+        <div class="mt-4 pt-4 border-t border-[var(--line)] flex flex-wrap gap-3 text-xs">
+          <a href={profile.contact.github} class="text-[var(--ink)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]">
+            GitHub
+          </a>
+          <a href={`mailto:${profile.contact.email}`} class="text-[var(--ink)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]">
+            Email
+          </a>
+          <a href="/cv" class="text-[var(--ink)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]">
+            CV Siap Cetak
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold pb-2 border-b border-[var(--line)]">Fokus & info</h2>
+        <dl class="mt-3 space-y-2.5 text-sm">
+          {profile.facts.map((fact) => (
+            <div class="flex justify-between gap-3">
+              <dt class="text-[var(--muted)]">{fact.label}</dt>
+              <dd class="font-medium text-right">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold pb-2 border-b border-[var(--line)]">Kontak cepat</h2>
+        <p class="mt-3 text-xs text-[var(--muted)] leading-relaxed">{profile.contact.availabilityNote}</p>
+        <div class="mt-3 flex flex-col gap-2">
+          <a
+            href={`mailto:${profile.contact.email}`}
+            class="text-center px-3 py-2 rounded bg-accent-gradient text-white text-xs font-medium hover:opacity-90 transition-opacity"
+          >
+            Kirim email ({profile.contact.email})
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            data-email={profile.contact.email}
+            class="px-3 py-2 rounded border border-[var(--line)] text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer transition-colors"
+          >
+            Salin alamat email
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.addEventListener('click', function () {
+        var email = copyBtn.getAttribute('data-email');
+        navigator.clipboard.writeText(email).then(function () {
+          copyBtn.textContent = 'Email disalin';
+          setTimeout(function () {
+            copyBtn.textContent = 'Salin alamat email';
+          }, 2000);
+        });
+      });
+    }
+  })();
+</script>

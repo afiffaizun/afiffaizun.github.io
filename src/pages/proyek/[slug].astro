@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const { title, categoryLabel, year, summary, stack, role, status, isDummy, repoUrl, diagramSteps } = project.data;
+---
+
+<ArticleLayout
+  title={title}
+  description={summary}
+  metaLine={`${categoryLabel} · ${year} · ${status}`}
+  isDummy={isDummy}
+  backHref="/proyek"
+  backLabel="Kembali ke daftar proyek"
+  headings={headings}
+>
+  <dl class="not-prose mb-8 grid grid-cols-1 sm:grid-cols-2 gap-4 border-y border-[var(--line)] py-4 text-sm">
+    <div>
+      <dt class="text-[var(--muted)]">Peran</dt>
+      <dd class="font-medium mt-0.5">{role}</dd>
+    </div>
+    <div>
+      <dt class="text-[var(--muted)]">Teknologi</dt>
+      <dd class="font-mono-data text-xs text-[var(--accent)] mt-1">{stack.join(' · ')}</dd>
+    </div>
+  </dl>
+
+  {diagramSteps && diagramSteps.length > 0 && (
+    <div class="not-prose mb-8">
+      <ArchitectureFlow steps={diagramSteps} label="Alur arsitektur" />
+    </div>
+  )}
+
+  <Content />
+
+  {repoUrl && (
+    <p class="mt-10 pt-6 border-t border-[var(--line)] text-sm">
+      Tautan terkait: <a href={repoUrl}>Lihat GitHub</a>
+    </p>
+  )}
+</ArticleLayout>

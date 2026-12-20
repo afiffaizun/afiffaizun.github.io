@@ -1,0 +1,23 @@
+---
+import { profile } from '../data/profile';
+---
+
+<footer class="no-print border-t border-[var(--line)] mt-12">
+  <div class="max-w-[1040px] mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-[var(--muted)]">
+    <div>
+      <p class="text-[var(--ink)] font-medium">{profile.name}</p>
+      <p class="mt-1">Dibangun dengan Astro & Tailwind CSS. Sebagian artikel dan tautan masih memakai data contoh.</p>
+    </div>
+    <div class="flex flex-wrap gap-5">
+      <a href={profile.contact.github} class="hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]">
+        GitHub
+      </a>
+      <a href={`mailto:${profile.contact.email}`} class="hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]">
+        Email
+      </a>
+      <a href="/cv" class="hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]">
+        CV Siap Cetak
+      </a>
+    </div>
+  </div>
+</footer>

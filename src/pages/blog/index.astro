@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const topics = ['Semua', ...new Set(posts.map((p) => p.data.topic))];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<BaseLayout title="Blog — Muhammad Afif Faizun" description="Catatan belajar seputar keamanan siber, DevSecOps, dan jaringan komputer.">
+  <header class="pb-8 border-b border-[var(--line)]">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">Blog</h1>
+    <p class="mt-3 text-[var(--muted)] max-w-[58ch]">
+      Catatan teknis dan dokumentasi lab. Seluruh tulisan di bawah ini masih berupa draf contoh sementara.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-2 text-xs" role="group" aria-label="Filter topik blog">
+      {topics.map((topic, idx) => (
+        <button
+          type="button"
+          data-topic-filter={topic}
+          class:list={[
+            'blog-filter-btn px-3 py-1.5 rounded border cursor-pointer',
+            idx === 0
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)] font-medium'
+              : 'border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)]',
+          ]}
+        >
+          {topic}
+        </button>
+      ))}
+    </div>
+  </header>
+
+  <section id="blog-list" class="border-b border-[var(--line)]">
+    {posts.map((post) => (
+      <article
+        data-topic={post.data.topic}
+        class="py-6 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-2 sm:gap-6 items-baseline"
+      >
+        <div class="font-mono-data text-xs text-[var(--muted)]">
+          {formatDate(post.data.pubDate)} · {post.data.topic}
+        </div>
+        <div>
+          <h2 class="text-lg font-semibold leading-snug">
+            <a href={`/blog/${post.id}`} class="hover:text-[var(--accent)] transition-colors">
+              {post.data.title}
+            </a>
+          </h2>
+          <p class="mt-1.5 text-sm text-[var(--muted)] max-w-[60ch]">{post.data.summary}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('.blog-filter-btn');
+    var items = document.querySelectorAll('#blog-list article');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-topic-filter');
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('border-[var(--accent)]', active);
+          b.classList.toggle('bg-[var(--accent-soft)]', active);
+          b.classList.toggle('text-[var(--ink)]', active);
+          b.classList.toggle('font-medium', active);
+          b.classList.toggle('border-[var(--line)]', !active);
+          b.classList.toggle('text-[var(--muted)]', !active);
+        });
+        items.forEach(function (item) {
+          var topic = item.getAttribute('data-topic');
+          item.classList.toggle('hidden', filter !== 'Semua' && topic !== filter);
+        });
+      });
+    });
+  })();
+</script>

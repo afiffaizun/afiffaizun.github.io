@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Afif Faizun – CV, portofolio, dan blog</title>
+<meta name="claude:search" content="Website CV pribadi satu halaman milik mahasiswa Informatika yang tertarik pada DevSecOps dan SOC. Berisi profil, pendidikan, portofolio proyek, blog, dan kontak. Tampilan bersih dengan sidebar kiri, mendukung mode terang dan gelap. Mirip situs portofolio developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --ink:#141b2d; --muted:#5b647a; --line:#dde1ea; --accent:#2446d6; --soft:#e9edfb;
+  --serif:"Newsreader",Georgia,serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--ink:#e8ebf3;--muted:#98a1b8;--line:#272d3d;--accent:#8fa6ff;--soft:#1b2136}}
+:root[data-theme="dark"]{--bg:#10131c;--ink:#e8ebf3;--muted:#98a1b8;--line:#272d3d;--accent:#8fa6ff;--soft:#1b2136}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans)}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
+a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:260px 1fr;gap:72px}
+aside{position:sticky;top:0;align-self:start;padding:72px 0 40px;height:100vh;display:flex;flex-direction:column}
+aside h1{font:600 2rem/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+aside p{margin:0;color:var(--muted);font-size:.95rem}
+nav{margin-top:40px;display:flex;flex-direction:column;gap:2px}
+nav a{padding:6px 0 6px 14px;border-left:2px solid var(--line);text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover,nav a.on{color:var(--ink);border-left-color:var(--accent)}
+.side-foot{margin-top:auto;display:flex;gap:16px;font-size:.9rem;color:var(--muted)}
+.side-foot button{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+main{padding:72px 0 96px;min-width:0}
+section{padding-bottom:72px}
+h2{font:600 1.5rem/1.2 var(--serif);margin:0 0 24px;letter-spacing:-.005em}
+.lead{font:400 1.75rem/1.4 var(--serif);margin:0 0 20px;max-width:34ch}
+.lead em{font-style:normal;background:linear-gradient(transparent 62%,var(--soft) 62%)}
+.about p{max-width:62ch;color:var(--muted);margin:0 0 14px}
+.row{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{color:var(--muted);font-size:.9rem}
+.row h3{margin:0 0 4px;font:600 1.05rem/1.4 var(--sans)}
+.row p{margin:0 0 8px;color:var(--muted);max-width:60ch}
+.stack{font-size:.88rem;color:var(--accent);margin:0}
+.post h3 a{text-decoration:none}
+.note{color:var(--muted);font-size:.9rem;margin-top:16px}
+.contact p{max-width:52ch;color:var(--muted)}
+.btn{display:inline-block;margin:4px 12px 0 0;padding:10px 18px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:500}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.fill:hover{background:var(--accent);color:var(--bg)}
+@media (max-width:820px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  aside{position:static;height:auto;padding:40px 0 8px}
+  nav{flex-direction:row;flex-wrap:wrap;gap:4px 18px;margin-top:20px}
+  nav a{padding:4px 0;border-left:0;border-bottom:2px solid var(--line)}
+  nav a:hover,nav a.on{border-bottom-color:var(--accent)}
+  .side-foot{margin-top:20px}
+  main{padding-top:32px}
+  .row{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div>
+    <h1>Muhammad Afif Faizun</h1>
+    <p>Mahasiswa Informatika yang belajar keamanan siber dan DevSecOps.</p>
+  </div>
+  <nav aria-label="Navigasi utama">
+    <a href="#tentang" class="on">Tentang</a>
+    <a href="#pendidikan">Pendidikan dan pengalaman</a>
+    <a href="#portofolio">Portofolio</a>
+    <a href="#blog">Blog</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+  <div class="side-foot">
+    <a href="https://github.com/afiffaizun">GitHub</a>
+    <button id="theme" type="button">Ganti tema</button>
+  </div>
+</aside>
+
+<main>
+  <section id="tentang" class="about">
+    <p class="lead">Saya membangun dan mengamankan sistem, lalu belajar dari log yang dihasilkannya.</p>
+    <p>Saya mahasiswa Informatika di UIN Sunan Kalijaga. Minat saya ada di DevSecOps, SOC, dan Site Reliability Engineering: dari memasang pipeline CI/CD sampai membaca alert di Wazuh.</p>
+    <p>Saya juga menjadi relawan konten visual di Python Jogja, tempat saya mengerjakan desain di Figma.</p>
+  </section>
+
+  <section id="pendidikan">
+    <h2>Pendidikan dan pengalaman</h2>
+    <div class="row"><div class="when">Sep 2024 – sekarang</div><div><h3>S1 Informatika, UIN Sunan Kalijaga</h3><p>Praktikum jaringan memakai PNETLab: desain jaringan kampus, DHCP relay, dan Simple Queue dengan monitoring SNMP di MikroTik.</p></div></div>
+    <div class="row"><div class="when">Jun 2025 – sekarang</div><div><h3>Relawan konten visual, Python Jogja</h3><p>Membuat materi visual komunitas di Figma.</p></div></div>
+  </section>
+
+  <section id="portofolio">
+    <h2>Portofolio</h2>
+    <div class="row"><div class="when">Keamanan</div><div><h3>Deteksi serangan web dengan Wazuh</h3><p>Aturan deteksi serangan web, integrasi VirusTotal untuk memeriksa file, dan Active Response untuk memblokir brute force.</p><p class="stack">Wazuh, VirusTotal, Active Response</p></div></div>
+    <div class="row"><div class="when">DevOps</div><div><h3>Platform CI/CD Go dengan autoscaling</h3><p>Pipeline Jenkins yang membangun image Docker, memindainya dengan Trivy, lalu menjalankannya di K3s dengan autoscaling KEDA.</p><p class="stack">Jenkins, Docker, K3s, KEDA, Trivy, Tailscale Funnel</p></div></div>
+    <div class="row"><div class="when">IoT</div><div><h3>Smart Parking Gate</h3><p>Palang parkir otomatis dengan pembaca RFID, sensor jarak, dan dashboard web.</p><p class="stack">ESP32, RFID RC522, HC-SR04, servo SG90</p></div></div>
+    <div class="row"><div class="when">Web</div><div><h3>Hiragana Writing Workspace</h3><p>Aplikasi latihan menulis hiragana dengan kanvas gambar ala Excalidraw, berjalan di GitHub Pages.</p><p class="stack">JavaScript, GitHub Pages</p></div></div>
+  </section>
+
+  <section id="blog">
+    <h2>Blog</h2>
+    <div class="row post"><div class="when">Des 2026</div><div><h3><a href="#blog">Menangkap serangan web dengan aturan Wazuh</a></h3><p>Dari log Apache sampai alert yang bisa ditindaklanjuti.</p></div></div>
+    <div class="row post"><div class="when">Nov 2026</div><div><h3><a href="#blog">Autoscaling aplikasi Go di K3s dengan KEDA</a></h3><p>Catatan membangun pipeline dari commit sampai pod yang menyesuaikan beban.</p></div></div>
+    <div class="row post"><div class="when">Okt 2026</div><div><h3><a href="#blog">Catatan praktikum: DHCP relay dan snooping di PNETLab</a></h3><p>Yang sering salah saat menguji failover dan DNS lokal.</p></div></div>
+    <p class="note">Judul dan tanggal di atas masih contoh. Nanti tiap tulisan punya halaman sendiri.</p>
+  </section>
+
+  <section id="kontak" class="contact">
+    <h2>Kontak</h2>
+    <p>Terbuka untuk magang, kolaborasi, atau sekadar ngobrol soal keamanan dan infrastruktur.</p>
+    <a class="btn fill" href="mailto:email@contoh.com">Kirim email</a>
+    <a class="btn" href="https://github.com/afiffaizun">Lihat GitHub</a>
+    <a class="btn" href="#kontak">Unduh CV (PDF)</a>
+  </section>
+</main>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement,dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#10131c';
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
