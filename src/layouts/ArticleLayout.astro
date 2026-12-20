@@ -23,15 +23,6 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 <BaseLayout title={title} description={description}>
   <article>
-    <div class="mb-8">
-      <a
-        href={backHref}
-        class="inline-block text-sm text-[var(--muted)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)]"
-      >
-        &larr; {backLabel}
-      </a>
-    </div>
-
     <header class="pb-8 border-b border-[var(--line)]">
       <p class="font-mono-data text-xs text-[var(--muted)] mb-3">{metaLine}</p>
       <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight max-w-[24ch]">
